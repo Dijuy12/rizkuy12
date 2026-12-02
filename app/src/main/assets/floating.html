@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>FloatingWeb</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: #111; color: #eee; font-family: sans-serif; }
+  .wrap { display: flex; flex-direction: column; height: 100%; }
+  .tabs { display: flex; gap: 4px; padding: 6px; background: #1c1c1c; }
+  .tabs button { flex: 1; padding: 6px; background: #2a2a2a; color: #ccc; border: 1px solid #333; border-radius: 4px; font-size: 12px; }
+  .tabs button.active { background: #3d7eff; color: #fff; border-color: #3d7eff; }
+  .body { flex: 1; display: flex; flex-direction: column; }
+  iframe { flex: 1; width: 100%; border: 0; background: #000; }
+  .urlbar { display: flex; gap: 4px; padding: 6px; background: #1c1c1c; }
+  .urlbar input { flex: 1; padding: 6px 8px; background: #000; color: #eee; border: 1px solid #333; border-radius: 4px; font-size: 12px; }
+  .urlbar button { padding: 6px 10px; background: #3d7eff; color: #fff; border: 0; border-radius: 4px; font-size: 12px; }
+  .note { padding: 8px; font-size: 11px; color: #888; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tabs">
+    <button data-url="https://example.com" class="active">Example</button>
+    <button data-url="https://www.google.com">Google</button>
+    <button data-url="https://duckduckgo.com">Duck</button>
+  </div>
+  <div class="urlbar">
+    <input id="u" type="text" placeholder="https://..." value="https://example.com">
+    <button id="go">GO</button>
+  </div>
+  <div class="body">
+    <iframe id="f" src="https://example.com"></iframe>
+  </div>
+  <div class="note">Long-press handle bar atas untuk tutup.</div>
+</div>
+<script>
+  const f = document.getElementById('f');
+  const u = document.getElementById('u');
+  const go = () => { f.src = u.value.trim(); };
+  document.getElementById('go').onclick = go;
+  u.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  document.querySelectorAll('.tabs button').forEach(b => {
+    b.onclick = () => {
+      document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      u.value = b.dataset.url;
+      go();
+    };
+  });
+</script>
+</body>
+</html>
